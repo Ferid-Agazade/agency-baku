@@ -88,16 +88,34 @@ footer{display:grid}.btn{padding:.95rem 1.15rem}.pickers{grid-template-columns:r
 .photos figcaption{padding:1rem;margin:0;font-weight:600}
 .photos figure img{transition:transform .45s}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.photos figure:hover img{transform:scale(1.025)}}
+</style><style>
+#currency{width:auto;display:inline-block;margin:0;padding:7px 4px;border:1px solid #8887;border-radius:9px;font:600 13px system-ui;background:transparent;color:inherit;cursor:pointer}
+#currency option{background:white;color:#151519}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:22px;max-width:525px}
+.facts span{display:grid;align-content:center;min-height:66px;padding:10px 8px;border-radius:12px;font:600 clamp(12px,1vw,14px)/1.35 system-ui;text-align:center;text-wrap:balance;background:#222326;color:white}
+.facts span:nth-child(2){background:#ffe2cb;color:#32190e}
+.agency .facts span{background:#31282f;color:#fff0eb;border:1px solid #634044}
+.agency .facts span:nth-child(2){background:#ffaba1;color:#211616}
+.agency .hero img{object-position:30% center}
+.agency .eyebrow{letter-spacing:.03em;text-transform:none}
+@media(max-width:1150px){.bar .header-order{display:none}}
+@media(max-width:740px){
+header.wrap,.bar{gap:6px!important}.langs{gap:4px!important}.langs button{font-size:12px!important;padding:6px 2px!important;min-width:22px!important}
+#currency{font-size:11px;padding:6px 0;max-width:68px}
+.bar .brand{font-size:18px}.bar .brand svg{width:23px}.bar #menu{width:26px}
+.facts span{padding:9px 4px;font-size:11px}.agency .brand{font-size:15px}
+}
+@media(max-width:370px){.bar .brand svg{display:none}.agency .brand{letter-spacing:0}.facts{gap:4px}}
 </style></head>
 <body class="agency" id="top">
 <header class="wrap"><a href="#top" class="brand">RENANDO</a>
 <nav><a href="#gallery" data-i="5"></a><a href="#order" data-i="4"></a><a href="#contact" data-i="contact"></a></nav>
-<div class="langs" role="group" aria-label="Dil / Язык / Language"><button data-lang="az">AZ</button><button data-lang="ru">RU</button><button data-lang="en">EN</button></div></header>
+<div class="langs" role="group" aria-label="Dil / Язык / Language"><button data-lang="az">AZ</button><button data-lang="ru">RU</button><button data-lang="en">EN</button><select id="currency" aria-label="Valyuta / Валюта / Currency"><option value="AZN">AZN ₼</option><option value="USD">USD $</option><option value="EUR">EUR €</option></select></div></header>
 <main>
 <section class="hero"><img src="./assets/hero.jpg" srcset="./assets/screen/hero.jpg 1920w, ./assets/hero.jpg 7680w" sizes="(max-width: 740px) 95vw, (max-width: 1200px) 80vw, 100vw" data-alt="0" alt="Noutbukda sayt" fetchpriority="high" decoding="async">
-<div class="wrap"><div class="copy"><p class="eyebrow" data-i="0">Bakı · Saytların hazırlanması</p><h1 data-i="1">Biznesiniz üçün sayt</h1>
+<div class="wrap"><div class="copy"><p class="eyebrow" data-i="0">30 ₼-dən • 24 saata hazır</p><h1 data-i="1">Biznesiniz üçün sayt</h1>
 <p class="lede" data-i="2">Müştəri telefonda qiymətlərə baxır, xidmət seçir və sizə WhatsApp-da yazır. Hazır nümunələri özünüz yoxlayın.</p>
-<a class="btn" href="#order" data-i="3">Tarifləri müqayisə et</a></div></div></section>
+<a class="btn" href="#order" data-i="3">Tarifləri müqayisə et</a><div class="facts"><span></span><span></span><span></span></div></div></div></section>
 <div class="wrap">
 <section id="order">
 <div><h2 data-i="4">Saytın qiyməti</h2><p class="intro" data-i="6"></p>
@@ -153,7 +171,7 @@ const config={
     ],
     [
       60,
-      "Premium|Премиум|Premium"
+      "Premium · Menyu və ya kataloq|Премиум · Кофейня или каталог|Premium · Café or catalogue"
     ]
   ],
   "options": [
@@ -170,12 +188,33 @@ let lang=params.get('lang');
 if(!langs.includes(lang))try{lang=localStorage.getItem(langKey)}catch{}
 if(!langs.includes(lang))lang='az';
 const t=s=>s.split('|')[langs.indexOf(lang)];
-const money=n=>(Math.round(n*100)/100).toLocaleString('en-US',{useGrouping:false,maximumFractionDigits:2})+' ₼';
+
+const selector=document.getElementById('currency');
+const rates={AZN:[30,40,60],USD:[29,49,79],EUR:[27,45,75]};
+try{selector.value=new URLSearchParams(location.search).get('currency')||localStorage.getItem('web.currency')||'AZN'}catch{}
+if(!selector.value)selector.value='AZN';
+const tier=i=>rates[selector.value][i];
+const symbol=()=>({AZN:'₼',USD:'$',EUR:'€'})[selector.value];
+const money=n=>selector.value==='AZN'?n+' ₼':symbol()+n;
+const priceText=s=>s.replace(/(30|40|60|10) ₼/g,(_,n)=>money(n==='10'?10:tier(['30','40','60'].indexOf(n)))).replaceAll('₼',symbol());
+function marketUI(){
+ const zero=money(0);
+ const labels={az:['24 saata hazır',zero+'/ay hostinq','Sifarişlər birbaşa WhatsApp-a'],ru:['Запуск за 24 часа',zero+'/мес за хостинг','Заказы сразу в WhatsApp'],en:['Live in 24 hours','Hosting at '+zero+'/month','Orders via WhatsApp']}[lang];
+ document.querySelectorAll('.facts span').forEach((el,i)=>el.textContent=labels[i]);
+ document.querySelectorAll('input[name=plan],#maps,#domain').forEach(el=>el.closest('label').querySelector('strong').textContent=(el.name==='plan'?'':'+')+money(quotePrice(el)));
+ document.querySelectorAll('#calculator .ends span').forEach(el=>{if(el.textContent.match(/[₼$€]/))el.textContent=money(el.textContent.match(/\d+/)[0])});
+}
+const quotePrice=el=>el.name==='plan'?tier(['30','40','60'].indexOf(el.value)):+el.value;
+selector.onchange=()=>{
+ try{localStorage.setItem('web.currency',selector.value);const u=new URL(location.href);u.searchParams.set('currency',selector.value);history.replaceState(null,'',u)}catch{}
+ render();
+};
+
 const single=['agency','pilates'].includes(key);
 const basket=new Set(single?[0]:[]);
 const labels={
 contact:'Əlaqə|Контакты|Contact',
-number:'Nömrə 5 dəqiqəyə qoşulur|Номер подключается за 5 минут|We can connect your number in 5 minutes',
+number:'Nömrə 5 dəqiqəyə qoşulur|Номер подключается за 5 минут|Phone connects in 5 min',
 check:'Seçiminiz|Ваш выбор|Your selection', total:'Cəmi|Итого|Total',
 clear:'Sıfırla|Сбросить|Reset',empty:'Xidmət seçin|Выберите услугу|Select a service',
 wa:'WhatsApp-da yaz|Написать в WhatsApp|Open WhatsApp',
@@ -189,6 +228,11 @@ per:'Ayda|В месяц|Per month',minutes:'dəq.|мин|min',
 const car=key==='detailing',fit=key==='pilates',barber=key==='barbershop',agency=key==='agency';
 const duration=[40,25,55,30,20,30,15,40,45,25,30,90];
 function render(){
+ marketUI();
+ const low=money(tier(0)),mid=money(tier(1)),high=money(tier(2));
+ copy[0]=low+'-dən • 24 saata hazır|от '+low+' • запуск за 24 часа|From '+low+' • live in 24 hours';
+ copy[6]=`Bir səhifə ${low}, üçdilli sayt ${mid}, menyu və ya kataloq ${high}.|Одна страница за ${low}, сайт на трёх языках за ${mid}, меню или каталог за ${high}.|One page for ${low}, a multilingual site for ${mid}, or a menu or catalogue for ${high}.`;
+
  document.documentElement.lang=lang;
  document.title=config.brand+' · '+t(copy[0]);
  all('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
@@ -211,7 +255,7 @@ function calculate(){
  if(car){entries.push(t(options[1+$('#car').selectedIndex]))}
  let total=0,mins=0;
  all('.row').forEach((row,i)=>{
-   const [base,name]=items[i],cost=base*factor;
+   const [base,name]=items[i],cost=tier(i);
    row.querySelector('b').textContent=money(cost);
    if(!basket.has(i))return;
    total+=cost;mins+=duration[i]||0;
