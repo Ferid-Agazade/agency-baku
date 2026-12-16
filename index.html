@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="az"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RENANDO · Bakı · Saytların hazırlanması</title>
+<meta name="description" content="Müştəri telefonda qiymətlərə baxır, xidmət seçir və sizə WhatsApp-da yazır. Hazır nümunələri özünüz yoxlayın.">
+<meta name="theme-color" content="#101015">
+<link rel="icon" href="data:,">
+<style>:root{--bg:#101015;--fg:#f5f4fe;--accent:#ff938b;--surface:#1c1c25;--soft:#352229;--on:#171215;--round:12px;--line:color-mix(in srgb,var(--fg) 22%,transparent);--cols:1}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:22px}
+body{margin:0;font:16px/1.54 'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--fg)}
+a,button,select,input{color:inherit;font:inherit}
+a{text-decoration:none}button,select{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.wrap{width:min(1200px,90%);margin-inline:auto}
+header,footer,.langs,.row,.total,.links a,nav{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{min-height:84px}.brand{font-size:clamp(1.15rem,2vw,1.62rem);font-weight:700;letter-spacing:-.05em}
+nav{gap:2rem;margin-left:auto;margin-right:1.6rem;font-size:.94rem}
+nav a:hover,footer a:hover{color:var(--accent)}
+.langs{gap:2px}.langs button{font-size:.83rem;font-weight:600;background:none;border:none;padding:10px;min-width:38px;border-radius:var(--round)}
+.langs [aria-pressed=true]{color:var(--on);background:var(--accent)}
+.hero{position:relative;min-height:min(680px,79svh);display:grid;align-items:center;isolation:isolate}
+img{display:block;width:100%;object-fit:cover}.hero img{position:absolute;height:100%;inset:0;z-index:-2;object-position:center}
+.hero:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0a0909ed 0%,#0b0b0c99 35%,transparent 80%),linear-gradient(0deg,#0005,transparent 70%)}
+.copy{padding:5.6rem 0;width:46%;max-width:590px}
+h1,h2,h3,p,figure{margin:0}h1,h2,h3{font-weight:540;line-height:1.03;letter-spacing:-.046em;text-wrap:balance}
+h1{font-size:clamp(3rem,5.8vw,5.6rem);margin:20px 0}h2{font-size:clamp(2rem,4.1vw,4.1rem);margin-bottom:1.5rem}
+.eyebrow{font-size:.79rem;font-weight:700;color:var(--accent);letter-spacing:.13em;text-transform:uppercase}
+.lede{font-size:clamp(1.02rem,1.35vw,1.25rem);max-width:40ch;margin:0 0 2rem}
+.btn{display:inline-flex;justify-content:space-between;gap:1.7em;align-items:center;border-radius:var(--round);padding:1rem 1.5rem;background:var(--accent);color:var(--on);font-weight:650;transition:transform .22s}
+.btn:hover{transform:translateY(-2px)}.btn:after{content:"↘";font-size:1.3em;line-height:1}
+.dental .hero,.pilates .hero,.agency .hero{width:min(1200px,90%);margin:1.2rem auto 0;min-height:0}
+.dental .hero:after,.pilates .hero:after,.agency .hero:after{display:none}
+:is(.dental,.pilates,.agency) .hero .wrap{width:100%}
+:is(.dental,.pilates,.agency) .hero img{inset:0 0 0 auto;width:51%;border-radius:var(--round)}
+.dental .hero img{border-radius:120px 20px 20px 20px;object-position:55%}
+.pilates .hero img{border-radius:44% 44% 6px 6px}
+.barbershop h1,.barbershop h2,.barbershop .brand,.pilates h1,.pilates h2,.pilates .brand{font-family:Georgia,serif;font-weight:400}
+.detailing h1,.agency h1,.detailing h2{font-weight:750;letter-spacing:-.065em}
+.detailing .hero{align-items:end;min-height:clamp(540px,47vw,780px)}
+.detailing .hero:after{background:linear-gradient(0deg,#06070aeb,transparent 85%),linear-gradient(90deg,#080809e6,transparent 64%)}
+.detailing .copy{padding-bottom:3.3rem}
+.agency .hero img{object-position:45%;height:88%;top:6%}
+.agency .brand{letter-spacing:.1em}
+#order,#gallery{margin-block:clamp(4.8rem,9vw,9rem)}
+#order{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);align-items:start;gap:7%}
+.intro,.note,small,footer{opacity:.82}.intro{max-width:54ch;margin-bottom:1.6rem}
+.ticket{padding:clamp(1.2rem,3.3vw,2.8rem);background:var(--surface);border:1px solid var(--line);position:sticky;top:24px;border-radius:var(--round)}
+.ticket h3{font-size:1.5rem}.summary{padding:0;list-style:none;max-height:11rem;overflow:auto}
+.summary li{padding:.4rem 0;font-size:.94rem;display:flex;justify-content:space-between;gap:12px}
+.total{border-top:1px solid var(--line);padding:1.25rem 0}.total output{font-size:1.6rem;font-weight:650}
+output,b{white-space:nowrap}.wa{width:100%}.wa:after,.links a:after{content:'↗'}
+.wa[aria-disabled=true]{opacity:.52;cursor:default;transform:none}.note{font-size:.88rem;margin-top:.9rem}
+.row{padding:1.1rem .8rem;border-top:1px solid var(--line);cursor:pointer}
+.row:last-child{border-bottom:1px solid var(--line)}.row:hover,.row:has(:checked){background:var(--soft)}
+.row span{flex:1}.row small{display:block;margin-top:5px}
+.row input{width:21px;height:21px;margin:0;accent-color:var(--accent);flex:none;cursor:pointer}
+.agency .row{padding:1.45rem 1.1rem}.agency .row b,.agency .row strong{font-size:1.3rem}
+.pickers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,172px),1fr));gap:1rem;margin:1rem 0}
+select,input:not([type=radio],[type=checkbox]){padding:.72rem .55rem;border-radius:8px;background:var(--surface);border:1px solid var(--line);display:block;width:100%;min-width:0;margin-top:6px}
+.pickers label{min-width:0}.ticket button{border:0;border-bottom:1px solid currentColor;background:none;padding:0;font-size:.9rem}
+.photos{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:clamp(1rem,2vw,2rem)}
+.photos img{border-radius:var(--round);aspect-ratio:4/3}
+.dental .photos img{aspect-ratio:4/5;object-position:50% 18%}
+.barbershop .photos img{aspect-ratio:1/1;object-position:50% 18%}
+figcaption{margin-top:.85rem;font-size:1.12rem}
+.pilates #gallery,.agency #gallery{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center}
+.links a{border-top:1px solid var(--line);padding:1rem 0;font-size:1.1rem}.links a:hover{color:var(--accent)}
+footer{border-top:1px solid var(--line);padding:2rem 0 2.7rem;flex-wrap:wrap;font-size:.93rem}
+footer p{margin-top:.35rem}footer strong{font-size:1.1rem}
+@media(max-width:900px){nav{display:none}.hero .copy{padding-block:3rem}.copy h1{font-size:clamp(2.65rem,6.1vw,4rem)}#order{gap:4%}}
+@media(max-width:740px){
+header{min-height:66px}.hero .copy{overflow-wrap:anywhere}h2{overflow-wrap:anywhere}
+.agency .copy h1{letter-spacing:-.055em}.agency .brand{letter-spacing:.08em}.brand{font-size:1.06rem}.langs button{padding:9px 7px;min-width:34px}
+body .hero{display:flex;flex-direction:column;align-items:stretch;min-height:0!important;width:100%;margin:0 auto!important}
+body .hero img,:is(.pilates,.dental,.agency) .hero img{position:static;width:100%;height:auto;aspect-ratio:16/10;border-radius:0}
+body .hero:after{display:none}.hero .copy{padding:1.65rem 0 0;width:100%}
+.dental .hero img,.pilates .hero img{border-radius:2rem 2rem 6px 6px}.agency .hero img{border-radius:10px}
+h1{margin:.8rem 0}.copy h1{font-size:clamp(2.45rem,10vw,3.7rem)}
+.lede{margin:0 0 1.3rem}.eyebrow{font-size:.72rem}
+#order,.pilates #gallery,.agency #gallery{display:block}.ticket{margin-top:1.6rem;position:static}.photos{grid-template-columns:1fr}
+#order,#gallery{margin-block:3.7rem}.row{padding:1rem .3rem;gap:.6rem}.agency .row{padding:.9rem .6rem}.agency .row b{font-size:1.08rem}
+.photos img{max-height:460px}.photo:first-child{margin-top:0}.photos figure{margin-top:1rem}
+footer{display:grid}.btn{padding:.95rem 1.15rem}.pickers{grid-template-columns:repeat(2,minmax(0,1fr))}.pickers label:only-child{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style></head>
+<body class="agency" id="top">
+<header class="wrap"><a href="#top" class="brand">RENANDO</a>
+<nav><a href="#gallery" data-i="5"></a><a href="#order" data-i="4"></a><a href="#contact" data-i="contact"></a></nav>
+<div class="langs" role="group" aria-label="Dil / Язык / Language"><button data-lang="az">AZ</button><button data-lang="ru">RU</button><button data-lang="en">EN</button></div></header>
+<main>
+<section class="hero"><img src="./assets/hero.jpg" srcset="./assets/screen/hero.jpg 1920w, ./assets/hero.jpg 7680w" sizes="(max-width: 740px) 95vw, (max-width: 1200px) 80vw, 100vw" data-alt="0" alt="Noutbukda sayt" fetchpriority="high" decoding="async">
+<div class="wrap"><div class="copy"><p class="eyebrow" data-i="0">Bakı · Saytların hazırlanması</p><h1 data-i="1">Biznesiniz üçün sayt</h1>
+<p class="lede" data-i="2">Müştəri telefonda qiymətlərə baxır, xidmət seçir və sizə WhatsApp-da yazır. Hazır nümunələri özünüz yoxlayın.</p>
+<a class="btn" href="#order" data-i="3">Tarifləri müqayisə et</a></div></div></section>
+<div class="wrap">
+<section id="order">
+<div><h2 data-i="4">Saytın qiyməti</h2><p class="intro" data-i="6"></p>
+<form id="form"><div id="serviceList"></div></form></div>
+<aside class="ticket"><div style="display:flex;justify-content:space-between;gap:.75rem"><h3 data-i="check"></h3><button id="reset" data-i="clear"></button></div>
+<ul class="summary"></ul><div class="total"><span data-i="total"></span><output id="amount" aria-live="polite">0 ₼</output></div>
+<a class="btn wa" id="whatsapp" target="_blank" rel="noopener noreferrer" data-i="wa"></a>
+<p class="note" data-i="note"></p></aside></section>
+<section id="gallery"><div><h2 data-i="5">Sayt nümunələri</h2><div class="links"><a data-site="ember-bloom" data-title="Qəhvə evi|Кофейня|Coffee shop" target="_blank" rel="noopener" href="https://ferid-agazade.github.io/ember-bloom-baku/">Qəhvə evi</a><a data-site="dental" data-title="Stomatologiya|Стоматология|Dentistry" target="_blank" rel="noopener" href="https://ferid-agazade.github.io/dental-baku/">Stomatologiya</a><a data-site="detailing" data-title="Avtomobilə qulluq|Уход за автомобилем|Car care" target="_blank" rel="noopener" href="https://ferid-agazade.github.io/detailing-baku/">Avtomobilə qulluq</a><a data-site="barbershop" data-title="Kişi bərbərxanası|Мужская парикмахерская|Barbershop" target="_blank" rel="noopener" href="https://ferid-agazade.github.io/barbershop-baku/">Kişi bərbərxanası</a><a data-site="pilates" data-title="Pilates studiyası|Студия пилатеса|Pilates studio" target="_blank" rel="noopener" href="https://ferid-agazade.github.io/pilates-baku/">Pilates studiyası</a></div></div><div class="photos"><figure><img src="./assets/work.jpg"  data-alt="1" alt="Telefonda və planşetdə saytlar" loading="lazy" decoding="async"><figcaption data-alt-label="1">Telefonda və planşetdə saytlar</figcaption></figure></div></section>
+</div></main>
+<footer class="wrap" id="contact"><div><strong data-i="contact"></strong><p>WhatsApp · <span data-i="number">Nömrə 5 dəqiqəyə qoşulur</span></p></div>
+<a href="#top"><span data-i="top"></span> ↑</a></footer>
+<script>
+const config={
+  "key": "agency",
+  "brand": "RENANDO",
+  "palette": [
+    "#101015",
+    "#f5f4fe",
+    "#ff938b",
+    "#1c1c25",
+    "#352229",
+    "#171215"
+  ],
+  "copy": [
+    "Bakı · Saytların hazırlanması|Создание сайтов в Баку|Website design · Baku",
+    "Biznesiniz üçün sayt|Сайт для вашего дела|A site for your business",
+    "Müştəri telefonda qiymətlərə baxır, xidmət seçir və sizə WhatsApp-da yazır. Hazır nümunələri özünüz yoxlayın.|Клиент видит цены, выбирает услуги и пишет вам в WhatsApp. Откройте пример с телефона и пройдите этот путь сами.|Customers see prices, select services and contact you on WhatsApp. Try a working example on your phone.",
+    "Tarifləri müqayisə et|Сравнить тарифы|Compare plans",
+    "Saytın qiyməti|Стоимость сайта|Website pricing",
+    "Sayt nümunələri|Примеры сайтов|Selected websites",
+    "Bir tarif seçin. İşə başlamazdan əvvəl səhifənin məzmununu və təhvil tarixini razılaşdıraq.|Выберите один тариф. До начала работы согласуем содержание страницы и дату сдачи.|Choose one plan. We’ll agree on the page content and delivery date before starting.",
+    "Salam! Bu tariflə sayt sifariş etmək istəyirəm.|Здравствуйте! Хочу обсудить создание сайта по этому тарифу.|Hello! I would like to discuss a website on this plan."
+  ],
+  "photos": [
+    [
+      "hero",
+      "Noutbukda sayt|Сайт на экране ноутбука|Website on a laptop"
+    ],
+    [
+      "work",
+      "Telefonda və planşetdə saytlar|Сайты на телефоне и планшете|Phone and tablet layouts"
+    ]
+  ],
+  "items": [
+    [
+      30,
+      "Start|Старт|Start"
+    ],
+    [
+      50,
+      "Biznes|Бизнес|Business"
+    ],
+    [
+      90,
+      "Premium|Премиум|Premium"
+    ]
+  ],
+  "options": [
+    "Bir səhifə, xidmətlər, qiymətlər və WhatsApp düyməsi.|Одна страница с услугами, ценами и кнопкой WhatsApp.|One page with services, prices and a WhatsApp button.",
+    "Start tarifi, üstəlik üç dil və xidmət seçimi.|Всё из тарифа «Старт», три языка и выбор услуг.|Everything in Start plus three languages and service selection.",
+    "Biznes tarifi, üstəlik qiymət hesablaması və sifarişin tərtibi.|Всё из тарифа «Бизнес», расчёт суммы и составление заказа.|Everything in Business plus a calculator and order builder."
+  ]
+};
+
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+const {key,items,copy,options}=config;
+const langs=['az','ru','en'],langKey=key+'.lang.v3',params=new URLSearchParams(location.search);
+let lang=params.get('lang');
+if(!langs.includes(lang))try{lang=localStorage.getItem(langKey)}catch{}
+if(!langs.includes(lang))lang='az';
+const t=s=>s.split('|')[langs.indexOf(lang)];
+const money=n=>(Math.round(n*100)/100).toLocaleString('en-US',{useGrouping:false,maximumFractionDigits:2})+' ₼';
+const single=['agency','pilates'].includes(key);
+const basket=new Set(single?[0]:[]);
+const labels={
+contact:'Əlaqə|Контакты|Contact',
+number:'Nömrə 5 dəqiqəyə qoşulur|Номер подключается за 5 минут|Number connected in 5 minutes',
+check:'Seçiminiz|Ваш выбор|Your selection', total:'Cəmi|Итого|Total',
+clear:'Sıfırla|Сбросить|Reset',empty:'Xidmət seçin|Выберите услугу|Select a service',
+wa:'WhatsApp-da yaz|Написать в WhatsApp|Open WhatsApp',
+note:'WhatsApp-da alıcını seçib mesajı yoxlayın.|В WhatsApp выберите получателя и проверьте текст.|Select a recipient and review the draft in WhatsApp.',
+demo:'Nümunə sayt · Qiymətlər şərtidir|Демонстрационный сайт · Цены для примера|Sample site · Illustrative prices',
+top:'Yuxarı|Наверх|Back to top',
+visits:'Ayda məşq sayı|Занятий в месяц|Classes per month',term:'Ay sayı|Срок в месяцах|Months',
+date:'İstədiyiniz tarix|Желаемая дата|Preferred date',time:'Saat|Время|Time',
+per:'Ayda|В месяц|Per month',minutes:'dəq.|мин|min',
+};
+const car=key==='detailing',fit=key==='pilates',barber=key==='barbershop',agency=key==='agency';
+const duration=[40,25,55,30,20,30,15,40,45,25,30,90];
+function render(){
+ document.documentElement.lang=lang;
+ document.title=config.brand+' · '+t(copy[0]);
+ all('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
+ all('[data-i]').forEach(e=>e.textContent=t(copy[e.dataset.i]||labels[e.dataset.i]));
+ all('[data-alt]').forEach((el)=>el.alt=t(config.photos[el.dataset.alt][1]));
+ all('[data-alt-label]').forEach(el=>el.textContent=t(config.photos[el.dataset.altLabel][1]));
+ all('[data-site]').forEach(a=>{a.textContent=t(a.dataset.title);a.href='https://ferid-agazade.github.io/'+a.dataset.site+'-baku/?lang='+lang});
+ if(car){
+   $('#carLabel').textContent=t(options[0]);
+   all('#car option').forEach((op,i)=>op.textContent=t(options[i+1])+['',' × 1.3',' × 1.5'][i])
+ }
+ $('#serviceList').innerHTML=items.map(([cost,name],i)=>{
+   const detail=agency?t(options[i]):barber?duration[i]+' '+t(labels.minutes):'';
+   return `<label class="row"><input name="service" type="${single?'radio':'checkbox'}" value="${i}" ${basket.has(i)?'checked':''}><span><strong>${t(name)}</strong>${detail?'<small>'+detail+'</small>':''}</span><b></b></label>`
+ }).join('');
+ calculate()
+}
+function calculate(){
+ const factor=car?Number($('#car').value):1, entries=[],lines=[t(copy[7])];
+ if(car){entries.push(t(options[1+$('#car').selectedIndex]))}
+ let total=0,mins=0;
+ all('.row').forEach((row,i)=>{
+   const [base,name]=items[i],cost=base*factor;
+   row.querySelector('b').textContent=money(cost);
+   if(!basket.has(i))return;
+   total+=cost;mins+=duration[i]||0;
+   entries.push(t(name)+' · '+money(cost))
+ });
+ if(fit){
+  const trial=basket.has(3);
+  $('#plan').hidden=trial;$('#plan').style.display=trial?'none':'';
+  if(!trial){
+    const visits=+$('#visits').value,term=+$('#term').value;
+    const monthly=total*visits*({4:1,8:.95,12:.90})[visits]*({1:1,3:.95,6:.90,12:.85})[term];
+    total=Math.round(monthly*term*100)/100;
+    entries.push(t(labels.visits)+' · '+visits,t(labels.term)+' · '+term,t(labels.per)+' · '+money(monthly))
+  }
+ }
+ if(barber){
+  if(mins)entries.push(mins+' '+t(labels.minutes));
+  for(const id of ['date','time'])if($('#'+id).value)entries.push(t(labels[id])+' · '+$('#'+id).value)
+ }
+ const summary=$('.summary');
+ summary.replaceChildren();
+ for(const txt of basket.size?entries:[t(labels.empty)]){
+  let li=document.createElement('li');li.textContent=txt;summary.append(li)
+ }
+ $('#amount').textContent=money(total);
+ lines.push(...entries,t(labels.total)+' '+money(total));
+ const wa=$('#whatsapp'),can=basket.size>0 && $('#form').checkValidity();
+ wa.setAttribute('aria-disabled',String(!can));
+ if(can)wa.href='https://wa.me/?text='+encodeURIComponent(lines.join('\n'));else wa.removeAttribute('href')
+}
+if(barber){
+ $('#date').min=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Baku'}).format(new Date())
+}
+$('#form').addEventListener('input',e=>{
+ const el=e.target;
+ if(el.name==='service'){
+  const n=Number(el.value);if(single)basket.clear();if(el.checked)basket.add(n);else basket.delete(n)
+ }
+ calculate()
+});
+$('#form').onsubmit=e=>e.preventDefault();
+$('#reset').onclick=()=>{basket.clear();if(single)basket.add(0);$('#form').reset();render()};
+all('[data-lang]').forEach(b=>b.onclick=()=>{
+ lang=b.dataset.lang;
+ try{localStorage.setItem(langKey,lang);const url=new URL(location.href);url.searchParams.set('lang',lang);history.replaceState(null,'',url)}catch{}
+ render()
+});
+render();
+
+</script></body></html>
